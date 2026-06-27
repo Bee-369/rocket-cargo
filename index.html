@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rocket Cargo Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="logo.png" class="logo" alt="Rocket Cargo">
+
+    <!-- ===================== -->
+    <!-- INPUT -->
+    <!-- ===================== -->
+
+    <div class="form-card">
+
+        <!-- Row 1 -->
+
+        <div class="form-grid form-grid-3">
+
+            <div>
+                <label>กว้าง (cm)</label>
+                <input id="width" type="number" oninput="calculate()">
+            </div>
+
+            <div>
+                <label>ยาว (cm)</label>
+                <input id="length" type="number" oninput="calculate()">
+            </div>
+
+            <div>
+                <label>สูง (cm)</label>
+                <input id="height" type="number" oninput="calculate()">
+            </div>
+
+        </div>
+
+        <!-- Row 2 -->
+
+        <div class="form-grid form-grid-2">
+
+            <div>
+                <label>น้ำหนักจริง (kg)</label>
+                <input id="weight" type="number" step="0.01" oninput="calculate()">
+            </div>
+
+            <div>
+                <label>จำนวน</label>
+                <input id="qty" type="number" value="1" oninput="calculate()">
+            </div>
+
+        </div>
+
+        <!-- Row 3 -->
+
+        <div class="form-grid form-grid-2">
+
+            <div>
+                <label>ราคา Cargo / CBM</label>
+                <input id="cargoPrice" type="number" oninput="calculate()">
+            </div>
+
+            <div>
+                <label>ราคา Shopping / CBM</label>
+                <input id="shoppingPrice" type="number" oninput="calculate()">
+            </div>
+
+        </div>
+
+        <!-- Row 4 -->
+
+        <div class="form-grid form-grid-2">
+
+            <div>
+                <label>ราคา Cargo / KG</label>
+                <input id="cargoKgPrice" type="number" oninput="calculate()">
+            </div>
+
+            <div>
+                <label>ราคา Shopping / KG</label>
+                <input id="shoppingKgPrice" type="number" oninput="calculate()">
+            </div>
+
+        </div>
+
+        <div class="button-group">
+
+            <button onclick="calculate()">
+                คำนวณ
+            </button>
+
+            <button class="reset-btn" onclick="resetForm()">
+                ล้างข้อมูล
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- RESULT -->
+    <!-- ===================== -->
+
+    <div class="result">
+
+    <h2 class="result-title">
+        ผลลัพธ์การคำนวณ
+    </h2>
+
+    <div class="result-grid">
+
+        <!-- ================= CBM ================= -->
+
+        <div class="result-box">
+
+            <div class="card-header orange">
+                📦 คิดตามขนาด (CBM)
+            </div>
+
+            <div class="result-row">
+                <span>CBM</span>
+                <strong id="cbm">0.000</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Shopping</span>
+                <strong id="shoppingTotal">0 บาท</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Cargo</span>
+                <strong id="cargoTotal">0 บาท</strong>
+            </div>
+
+        </div>
+
+        <!-- ================= KG ================= -->
+
+        <div class="result-box">
+
+            <div class="card-header blue">
+                ⚖️ คิดตามน้ำหนัก
+            </div>
+
+            <div class="result-row">
+                <span>น้ำหนักจริง</span>
+                <strong id="weightTotal">0 KG</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Shopping</span>
+                <strong id="shoppingKgTotal">0 บาท</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Cargo</span>
+                <strong id="cargoKgTotal">0 บาท</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="summary-box">
+
+        <div class="card-header green">
+            💰 ราคาที่ควรเก็บลูกค้า
+        </div>
+
+        <div class="result-row">
+
+    <span>Shopping</span>
+
+    <div style="text-align:right">
+
+        <strong id="finalShopping">0 บาท</strong><br>
+
+        <small id="shoppingMethod"></small>
+
+    </div>
+
+</div>
+
+<div class="result-row">
+
+    <span>Cargo</span>
+
+    <div style="text-align:right">
+
+        <strong id="finalCargo">0 บาท</strong><br>
+
+        <small id="cargoMethod"></small>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
